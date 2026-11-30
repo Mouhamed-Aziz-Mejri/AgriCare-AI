@@ -7,22 +7,22 @@ params.yaml            all hyper-parameters (validated at start-up)
 dvc.yaml               reproducible pipeline: validate → split → train → evaluate
 src/agricare/
   config.py            params loading + parameter validation
-  data/validate.py     corrupt files, duplicates, labels, class distribution  (Day 1-2)
-  data/split.py        stratified 70/15/15 split + leakage check               (Day 3)
-  data/dataset.py      preprocessing; augmentation on train only               (Day 3)
-  models.py            Custom CNN baseline + ResNet18                          (Day 4-5)
-  train.py             training, 2-phase fine-tuning, early stopping, MLflow   (Day 4-5)
-  evaluate.py          accuracy / precision / recall / F1 / confusion matrix   (Day 6)
-  compare.py           model comparison + selection                            (Day 7)
-backend/app/main.py    FastAPI: /health /classes /predict                      (Day 9-10, 13)
-src/agricare/explain/gradcam.py        Grad-CAM + heatmap overlay              (Day 8)
-src/agricare/inference/                predictor, image validation, knowledge   (Day 9-13)
-src/agricare/register_model.py         MLflow logging + Model Registry          (Day 11)
+  data/validate.py     corrupt files, duplicates, labels, class distribution  
+  data/split.py        stratified 70/15/15 split + leakage check               
+  data/dataset.py      preprocessing; augmentation on train only              
+  models.py            Custom CNN baseline + ResNet18                          
+  train.py             training, 2-phase fine-tuning, early stopping, MLflow   
+  evaluate.py          accuracy / precision / recall / F1 / confusion matrix   
+  compare.py           model comparison + selection                           
+backend/app/main.py    FastAPI: /health /classes /predict                     
+src/agricare/explain/gradcam.py        Grad-CAM + heatmap overlay             
+src/agricare/inference/                predictor, image validation, knowledge  
+src/agricare/register_model.py         MLflow logging + Model Registry          
 knowledge/diseases.json                curated fr/ar/en farmer text (to verify)
-scripts/setup_dvc.sh                   DVC init + dataset tracking              (Day 12)
+scripts/setup_dvc.sh                   DVC init + dataset tracking             
 scripts/calibrate_thresholds.py        image-quality threshold helper
-tests/                                 pytest suite                             (Day 14)
-frontend/              React + Vite farmer app (fr/ar/en, RTL, camera, Grad-CAM slider)   (Week 3)
+tests/                                 pytest suite                            
+frontend/              React + Vite farmer app (fr/ar/en, RTL, camera, Grad-CAM slider)  
 Dockerfile, docker-compose.yml        optional packaging (API + web)
 docs/DEFENSE.md                       test checklist, demo script, limitations
 notebooks/week1_colab.ipynb

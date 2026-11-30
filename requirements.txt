@@ -1,0 +1,16 @@
+torch>=2.1
+torchvision>=0.16
+numpy
+pandas
+scikit-learn
+pillow
+pyyaml
+tqdm
+matplotlib
+mlflow
+dvc
+fastapi
+uvicorn[standard]
+python-multipart
+httpx
+pytest

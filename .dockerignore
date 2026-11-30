@@ -1,0 +1,9 @@
+data/
+reports/
+mlruns/
+mlflow.db
+notebooks/
+frontend/node_modules
+frontend/dist
+.git
+__pycache__

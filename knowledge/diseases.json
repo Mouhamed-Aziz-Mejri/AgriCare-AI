@@ -1,0 +1,120 @@
+{
+  "_note": "Generic text only. Add curated per-disease entries below ONLY from verified sources (INRAT, CTAB, Ministry of Agriculture Tunisia, agronomist). Set verified=true once reviewed. Never add pesticide names/doses from an AI model.",
+
+  "_messages": {
+    "disclaimer": {
+      "fr": "Résultat indicatif fourni par une IA, pas un diagnostic définitif. Faites confirmer par un spécialiste agricole avant tout traitement.",
+      "ar": "هذه نتيجة تقديرية من الذكاء الاصطناعي وليست تشخيصاً نهائياً. يرجى استشارة مختص فلاحي قبل أي علاج.",
+      "en": "Indicative AI result, not a definitive diagnosis. Confirm with an agricultural specialist before any treatment."
+    },
+    "low_confidence": {
+      "fr": "Le modèle n'est pas très sûr de ce résultat. Reprenez une photo plus nette ou consultez un spécialiste.",
+      "ar": "النموذج غير متأكد كثيراً من هذه النتيجة. التقط صورة أوضح أو استشر مختصاً.",
+      "en": "The model is not very sure about this result. Take a clearer photo or consult a specialist."
+    },
+    "unknown": {
+      "fr": "Impossible d'identifier cette image avec certitude. Il peut s'agir d'une plante ou d'une maladie non prise en charge. Consultez un spécialiste.",
+      "ar": "تعذر التعرف على هذه الصورة بثقة. قد تكون نباتاً أو مرضاً غير مدعوم. استشر مختصاً.",
+      "en": "This image cannot be identified reliably. It may be an unsupported plant or disease. Please consult a specialist."
+    },
+    "invalid": {
+      "too_small": {
+        "fr": "L'image est trop petite. Rapprochez-vous de la feuille.",
+        "ar": "الصورة صغيرة جداً. اقترب أكثر من الورقة.",
+        "en": "The image is too small. Move closer to the leaf."
+      },
+      "blurry": {
+        "fr": "L'image est floue. Tenez le téléphone stable et reprenez la photo.",
+        "ar": "الصورة غير واضحة. ثبّت الهاتف وأعد التقاط الصورة.",
+        "en": "The image is blurry. Hold the phone steady and retake the photo."
+      },
+      "too_dark": {
+        "fr": "L'image est trop sombre. Prenez la photo en pleine lumière.",
+        "ar": "الصورة مظلمة جداً. التقطها في ضوء كافٍ.",
+        "en": "The image is too dark. Take the photo in good light."
+      },
+      "too_bright": {
+        "fr": "L'image est trop lumineuse. Évitez le soleil direct sur la feuille.",
+        "ar": "الصورة شديدة السطوع. تجنب أشعة الشمس المباشرة على الورقة.",
+        "en": "The image is overexposed. Avoid direct sunlight on the leaf."
+      },
+      "not_leaf": {
+        "fr": "Aucune feuille n'est clairement visible. Photographiez une seule feuille, bien visible.",
+        "ar": "لا تظهر ورقة بوضوح. صوّر ورقة واحدة واضحة.",
+        "en": "No leaf is clearly visible. Photograph a single, clearly visible leaf."
+      }
+    }
+  },
+
+  "_generic": {
+    "healthy": {
+      "fr": {
+        "summary": "La feuille semble saine d'après le modèle.",
+        "symptoms": [],
+        "actions": ["Continuez l'irrigation et l'entretien habituels.", "Surveillez régulièrement la plante."]
+      },
+      "ar": {
+        "summary": "تبدو الورقة سليمة حسب النموذج.",
+        "symptoms": [],
+        "actions": ["واصل الري والعناية المعتادة.", "راقب النبات بانتظام."]
+      },
+      "en": {
+        "summary": "The leaf looks healthy according to the model.",
+        "symptoms": [],
+        "actions": ["Continue your usual watering and care.", "Keep monitoring the plant regularly."]
+      }
+    },
+    "disease": {
+      "fr": {
+        "summary": "Le modèle a détecté des signes pouvant correspondre à une maladie de la feuille.",
+        "symptoms": [],
+        "actions": [
+          "Inspectez les autres plantes à la recherche de symptômes similaires.",
+          "Retirez les feuilles fortement atteintes si possible, loin de la parcelle.",
+          "Évitez de mouiller inutilement les feuilles lors de l'arrosage.",
+          "Demandez conseil à un ingénieur agronome avant tout traitement."
+        ]
+      },
+      "ar": {
+        "summary": "اكتشف النموذج علامات قد تدل على مرض في الورقة.",
+        "symptoms": [],
+        "actions": [
+          "افحص باقي النباتات بحثاً عن أعراض مشابهة.",
+          "أزل الأوراق المصابة بشدة إن أمكن وتخلص منها بعيداً عن الحقل.",
+          "تجنب بلل الأوراق دون حاجة عند الري.",
+          "استشر مهندساً زراعياً قبل استعمال أي علاج."
+        ]
+      },
+      "en": {
+        "summary": "The model detected signs that may correspond to a leaf disease.",
+        "symptoms": [],
+        "actions": [
+          "Inspect other plants for similar symptoms.",
+          "Remove heavily affected leaves where appropriate, away from the field.",
+          "Avoid wetting leaves unnecessarily when watering.",
+          "Seek advice from an agronomist before any treatment."
+        ]
+      }
+    }
+  },
+
+  "Tomato___Early_blight": {
+    "verified": false,
+    "source": "Format example from the project plan. TODO: review with an agronomist / Tunisian source.",
+    "fr": {
+      "summary": "L'IA a détecté des motifs pouvant correspondre à l'alternariose (brûlure précoce), une maladie pouvant toucher les feuilles de tomate.",
+      "symptoms": ["Taches brunes sur les feuilles les plus anciennes.", "Les taches peuvent former des anneaux concentriques.", "Jaunissement autour des zones atteintes."],
+      "actions": ["Inspectez les autres plants à la recherche de symptômes similaires.", "Retirez les parties fortement atteintes lorsque c'est approprié.", "Évitez de mouiller inutilement les feuilles lors de l'arrosage.", "Demandez conseil à un spécialiste si les symptômes se propagent."]
+    },
+    "ar": {
+      "summary": "رصد النظام أنماطاً قد تتوافق مع مرض اللفحة المبكرة، وهو مرض قد يصيب أوراق الطماطم.",
+      "symptoms": ["بقع بنية على الأوراق الأقدم.", "قد تظهر حلقات متداخلة داخل البقع.", "اصفرار حول المناطق المصابة."],
+      "actions": ["افحص باقي النباتات بحثاً عن أعراض مشابهة.", "أزل الأجزاء المصابة بشدة عند الاقتضاء.", "تجنب بلل الأوراق دون حاجة عند الري.", "استشر مختصاً إذا انتشرت الأعراض."]
+    },
+    "en": {
+      "summary": "The AI detected patterns that may correspond to Early Blight, a disease that can affect tomato leaves.",
+      "symptoms": ["Brown spots on older leaves.", "Spots that may develop concentric rings.", "Yellowing around affected areas."],
+      "actions": ["Inspect other plants for similar symptoms.", "Remove heavily affected plant material where appropriate.", "Avoid wetting leaves unnecessarily when watering.", "Seek advice from an agricultural specialist if symptoms spread."]
+    }
+  }
+}

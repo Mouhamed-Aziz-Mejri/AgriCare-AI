@@ -1,0 +1,61 @@
+stages:
+  validate:
+    cmd: python -m agricare.data.validate
+    deps:
+      - src/agricare/data/validate.py
+      - data/raw
+    params:
+      - data.raw_dir
+      - data.exclude_classes
+      - data.min_image_side
+    outs:
+      - data/processed/manifest.csv
+      - reports/data_validation.json:
+          cache: false
+  split:
+    cmd: python -m agricare.data.split
+    deps:
+      - src/agricare/data/split.py
+      - data/processed/manifest.csv
+    params:
+      - seed
+      - data.split
+    outs:
+      - data/splits
+  train_cnn:
+    cmd: python -m agricare.train --model cnn
+    deps:
+      - src/agricare
+      - data/splits
+    params:
+      - seed
+      - data.img_size
+      - train
+      - models.cnn
+    outs:
+      - checkpoints/cnn
+  train_resnet18:
+    cmd: python -m agricare.train --model resnet18
+    deps:
+      - src/agricare
+      - data/splits
+    params:
+      - seed
+      - data.img_size
+      - train
+      - models.resnet18
+    outs:
+      - checkpoints/resnet18
+  evaluate:
+    cmd: python -m agricare.evaluate --model cnn && python -m agricare.evaluate --model resnet18 && python -m agricare.compare
+    deps:
+      - checkpoints/cnn
+      - checkpoints/resnet18
+    metrics:
+      - reports/cnn_metrics.json:
+          cache: false
+      - reports/resnet18_metrics.json:
+          cache: false
+    outs:
+      - reports/model_comparison.md:
+          cache: false

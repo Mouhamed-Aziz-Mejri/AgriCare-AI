@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "API (FastAPI)", "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["backend.app.main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"],
+      "env": { "PYTHONPATH": "${workspaceFolder}/src", "AGRICARE_CORS": "*" }, "jinja": true },
+    { "name": "Data: validate", "type": "debugpy", "request": "launch", "module": "agricare.data.validate",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" } },
+    { "name": "Data: split", "type": "debugpy", "request": "launch", "module": "agricare.data.split",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" } },
+    { "name": "Train: CNN", "type": "debugpy", "request": "launch", "module": "agricare.train",
+      "args": ["--model", "cnn"], "env": { "PYTHONPATH": "${workspaceFolder}/src" } },
+    { "name": "Train: ResNet18", "type": "debugpy", "request": "launch", "module": "agricare.train",
+      "args": ["--model", "resnet18"], "env": { "PYTHONPATH": "${workspaceFolder}/src" } },
+    { "name": "Evaluate: ResNet18", "type": "debugpy", "request": "launch", "module": "agricare.evaluate",
+      "args": ["--model", "resnet18"], "env": { "PYTHONPATH": "${workspaceFolder}/src" } }
+  ]
+}

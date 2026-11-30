@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+mlruns/
+mlflow.db
+logs/*.jsonl
+node_modules/
+.ipynb_checkpoints/
+data/
+# data/raw, data/processed, data/splits and checkpoints/ are tracked by DVC (it writes its own .gitignore)

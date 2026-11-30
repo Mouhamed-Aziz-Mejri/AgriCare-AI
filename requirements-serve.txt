@@ -1,0 +1,9 @@
+# Minimal runtime dependencies for the API container (torch/torchvision installed separately, CPU build)
+numpy
+pandas
+pillow
+pyyaml
+matplotlib
+fastapi
+uvicorn[standard]
+python-multipart

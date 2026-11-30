@@ -1,0 +1,53 @@
+seed: 42
+
+data:
+  raw_dir: data/raw            # must contain one sub-folder per class (ImageFolder layout)
+  processed_dir: data/processed
+  splits_dir: data/splits
+  img_size: 224
+  min_image_side: 64
+  # Mendeley adds a 39th class. Excluded by default (38 classes as in the report).
+  # Later (Week 2) it can be kept as an "unknown / not a leaf" class.
+  exclude_classes: [Background_without_leaves]
+  split: {train: 0.70, val: 0.15, test: 0.15}
+
+train:
+  batch_size: 64
+  num_workers: 2
+  patience: 4                  # early stopping (epochs without val macro-F1 improvement)
+  checkpoint_dir: checkpoints
+  reports_dir: reports
+
+models:
+  cnn:
+    epochs: 15
+    lr: 0.001
+    weight_decay: 0.0001
+  resnet18:
+    epochs_frozen: 3           # phase 1: only the new classifier head is trained
+    epochs_finetune: 7         # phase 2: unfreeze selected layers, lower LR
+    lr_head: 0.001
+    lr_finetune: 0.0001
+    weight_decay: 0.0001
+    unfreeze: [layer3, layer4, fc]
+    pretrained: true           # false = random init (ablation / offline smoke tests)
+
+mlflow:
+  enabled: true
+  experiment: agricare-ai
+  tracking_uri: sqlite:///mlflow.db   # sqlite backend enables the Model Registry
+
+inference:
+  model_name: resnet18                       # which trained model the API serves
+  checkpoint: checkpoints/resnet18/best.pt
+  max_upload_mb: 8
+  # --- image quality gates (calibrate with scripts/calibrate_thresholds.py) ---
+  min_side: 100
+  blur_threshold: 15.0        # variance of Laplacian; below = blurry
+  dark_threshold: 35          # mean brightness (0-255); below = too dark
+  bright_threshold: 235       # above = too bright / overexposed
+  min_leaf_ratio: 0.12        # fraction of leaf-coloured pixels; below = probably not a leaf
+  # --- confidence handling ---
+  confidence_ok: 0.80         # >= : normal result
+  confidence_low: 0.50        # between low and ok : cautious result; < low : 'unknown'
+  log_predictions: true

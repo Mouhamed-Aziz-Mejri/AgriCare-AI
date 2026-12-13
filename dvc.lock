@@ -1,0 +1,54 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m agricare.data.validate
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: d7b54e042cf8e6518dc8974b658421ee.dir
+      size: 861528492
+      nfiles: 55448
+    - path: src/agricare/data/validate.py
+      hash: md5
+      md5: 22ac920727abc255eb8f32da7c2e93cb
+      size: 4769
+    params:
+      params.yaml:
+        data.exclude_classes:
+        - Background_without_leaves
+        data.min_image_side: 64
+        data.raw_dir: C:/Users/Med 
+          Aziz/Downloads/plantvillage/Plant_leave_diseases_dataset_without_augmentation
+    outs:
+    - path: data/processed/manifest.csv
+      hash: md5
+      md5: 833ae365867b2ed30ec13a465790a3cd
+      size: 6487518
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 3aa978d1521c6d94a5fb9d0cf2309027
+      size: 3122
+  split:
+    cmd: python -m agricare.data.split
+    deps:
+    - path: data/processed/manifest.csv
+      hash: md5
+      md5: 833ae365867b2ed30ec13a465790a3cd
+      size: 6487518
+    - path: src/agricare/data/split.py
+      hash: md5
+      md5: 5552128b2308258bd09160020464849f
+      size: 1833
+    params:
+      params.yaml:
+        data.split:
+          train: 0.7
+          val: 0.15
+          test: 0.15
+        seed: 42
+    outs:
+    - path: data/splits
+      hash: md5
+      md5: 6fc38110c6fcd7b4eaeb6a052659f44c.dir
+      size: 3828756
+      nfiles: 4

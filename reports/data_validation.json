@@ -1,0 +1,99 @@
+{
+  "num_classes": 38,
+  "num_valid_images": 54284,
+  "num_corrupt": 0,
+  "num_too_small": 0,
+  "num_invalid_extension": 0,
+  "num_exact_duplicates_removed": 21,
+  "class_counts": {
+    "Apple___Apple_scab": 630,
+    "Apple___Black_rot": 621,
+    "Apple___Cedar_apple_rust": 275,
+    "Apple___healthy": 1638,
+    "Blueberry___healthy": 1502,
+    "Cherry___Powdery_mildew": 1052,
+    "Cherry___healthy": 854,
+    "Corn___Cercospora_leaf_spot Gray_leaf_spot": 513,
+    "Corn___Common_rust": 1192,
+    "Corn___Northern_Leaf_Blight": 985,
+    "Corn___healthy": 1162,
+    "Grape___Black_rot": 1180,
+    "Grape___Esca_(Black_Measles)": 1383,
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": 1076,
+    "Grape___healthy": 423,
+    "Orange___Haunglongbing_(Citrus_greening)": 5507,
+    "Peach___Bacterial_spot": 2297,
+    "Peach___healthy": 360,
+    "Pepper,_bell___Bacterial_spot": 997,
+    "Pepper,_bell___healthy": 1478,
+    "Potato___Early_blight": 1000,
+    "Potato___Late_blight": 1000,
+    "Potato___healthy": 152,
+    "Raspberry___healthy": 371,
+    "Soybean___healthy": 5090,
+    "Squash___Powdery_mildew": 1835,
+    "Strawberry___Leaf_scorch": 1109,
+    "Strawberry___healthy": 456,
+    "Tomato___Bacterial_spot": 2127,
+    "Tomato___Early_blight": 1000,
+    "Tomato___Late_blight": 1901,
+    "Tomato___Leaf_Mold": 952,
+    "Tomato___Septoria_leaf_spot": 1771,
+    "Tomato___Spider_mites Two-spotted_spider_mite": 1676,
+    "Tomato___Target_Spot": 1404,
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": 5357,
+    "Tomato___Tomato_mosaic_virus": 373,
+    "Tomato___healthy": 1585
+  },
+  "imbalance_ratio_max_over_min": 36.23,
+  "unexpected_class_names": [],
+  "image_size_summary": {
+    "min_width": 256,
+    "max_width": 256,
+    "min_height": 256,
+    "max_height": 256
+  },
+  "corrupt_examples": [],
+  "duplicate_examples": [
+    {
+      "file": "Apple___healthy/image (1447).JPG",
+      "duplicate_of": "Apple___healthy/image (1335).JPG"
+    },
+    {
+      "file": "Apple___healthy/image (163).JPG",
+      "duplicate_of": "Apple___healthy/image (1120).JPG"
+    },
+    {
+      "file": "Apple___healthy/image (1631).JPG",
+      "duplicate_of": "Apple___healthy/image (1552).JPG"
+    },
+    {
+      "file": "Apple___healthy/image (834).JPG",
+      "duplicate_of": "Apple___healthy/image (54).JPG"
+    },
+    {
+      "file": "Apple___healthy/image (846).JPG",
+      "duplicate_of": "Apple___healthy/image (375).JPG"
+    },
+    {
+      "file": "Apple___healthy/image (904).JPG",
+      "duplicate_of": "Apple___healthy/image (408).JPG"
+    },
+    {
+      "file": "Apple___healthy/image (908).JPG",
+      "duplicate_of": "Apple___healthy/image (1272).JPG"
+    },
+    {
+      "file": "Tomato___healthy/image (477).JPG",
+      "duplicate_of": "Tomato___healthy/image (1457).JPG"
+    },
+    {
+      "file": "Tomato___healthy/image (55).JPG",
+      "duplicate_of": "Tomato___healthy/image (1305).JPG"
+    },
+    {
+      "file": "Tomato___healthy/image (553).JPG",
+      "duplicate_of": "Tomato___healthy/image (474).JPG"
+    }
+  ]
+}

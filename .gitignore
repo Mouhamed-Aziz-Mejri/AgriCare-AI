@@ -32,13 +32,6 @@ reports/*.html
 reports/*.png
 reports/*_classification_report.json
 
-# >>> LARGE FILES: kept out of GitHub (dataset ~GBs, weights ~45 MB) >>>
-# If you version the dataset with DVC (scripts/setup_dvc.sh), DELETE the lines up to the <<< marker first,
-# because DVC refuses to track paths that Git ignores (DVC writes its own .gitignore).
-data/raw/
-data/processed/
-data/splits/
-data/monitoring/
+# Large data and weights are versioned by DVC (see dvc.yaml, data/raw.dvc). DVC maintains its own .gitignore files.
 checkpoints/*
 !checkpoints/.gitkeep
-# <<< END LARGE FILES <<<

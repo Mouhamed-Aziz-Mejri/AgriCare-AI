@@ -59,3 +59,27 @@ stages:
     outs:
       - reports/model_comparison.md:
           cache: false
+  reference:
+    cmd: python -m agricare.mlops.reference
+    deps:
+      - src/agricare/mlops/reference.py
+      - data/splits
+      - checkpoints/resnet18
+    outs:
+      - data/monitoring/reference.csv
+  monitor:
+    cmd: python -m agricare.mlops.drift && python -m agricare.mlops.dashboard
+    always_changed: true          # production logs change all the time
+    deps:
+      - src/agricare/mlops
+      - data/monitoring/reference.csv
+    params:
+      - monitoring
+    outs:
+      - reports/drift_report.html:
+          cache: false
+      - reports/dashboard.html:
+          cache: false
+    metrics:
+      - reports/drift_report.json:
+          cache: false

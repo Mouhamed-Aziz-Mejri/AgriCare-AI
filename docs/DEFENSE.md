@@ -41,3 +41,10 @@
 Real field dataset from Tunisian farms, an explicit "unknown/background" class or OOD detector,
 confidence calibration, on-device model (TFLite/ONNX), feedback loop and retraining, more crops
 (olive, citrus, date palm).
+
+## 6. MLOps talking points (v4)
+- Show MLflow UI: Colab runs imported, registry with `production` alias.
+- Show `reports/dashboard.html` and `reports/drift_report.html` (explain why PlantVillage vs field photos drifts).
+- Show the review app: an agronomist labels an uncertain photo; show `data/feedback/feedback.jsonl`.
+- Explain the retraining gates (replay data, champion vs challenger, manual promotion, rollback file).
+- State the limits: synthetic validation only, farmer labels can be wrong, consent for stored photos.

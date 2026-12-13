@@ -197,3 +197,13 @@ button { font: inherit; }
   .vf:has(.vf-scan) .vf-c { animation: none; }
   .gauge-fill, .btn, .vf-c { transition: none; }
 }
+
+/* ---------- feedback ---------- */
+.feedback { display: grid; gap: .7rem; padding-block: 1rem; border-block-start: 1px solid var(--line); }
+.fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.fb-btn { min-block-size: 3rem; }
+.fb-choose { display: grid; gap: .6rem; }
+.fb-choose label { font-weight: 500; }
+.fb-choose select { font: inherit; padding: .7rem .8rem; min-block-size: 3rem; border: 2px solid var(--spruce); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+.fb-consent { font-size: .78rem; color: var(--ink-2); }
+.feedback-done { display: flex; gap: .5rem; align-items: center; color: var(--leaf); font-weight: 500; border: 0; }

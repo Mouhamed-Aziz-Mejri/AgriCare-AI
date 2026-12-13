@@ -51,3 +51,23 @@ inference:
   confidence_ok: 0.80         # >= : normal result
   confidence_low: 0.50        # between low and ok : cautious result; < low : 'unknown'
   log_predictions: true
+  save_uncertain_images: true  # keep photos of low-confidence / unknown results for expert review (data/review_queue)
+
+monitoring:
+  reference_csv: data/monitoring/reference.csv   # built from the validation split (python -m agricare.mlops.reference)
+  experiment: agricare-monitoring
+  min_current_rows: 30       # below this the drift test is skipped ("not enough production data")
+  psi_alert: 0.2             # PSI >= 0.2 = significant drift (0.1-0.2 = moderate)
+  drift_share_alert: 0.3     # alert if >30% of monitored features drifted
+
+retrain:
+  registered_model: agricare-plant-disease
+  min_feedback: 100          # labelled feedback photos required before retraining is allowed
+  holdout_frac: 0.2          # share of feedback kept aside to measure the challenger
+  replay_ratio: 5            # original training images replayed per feedback image (avoids forgetting)
+  replay_min: 300
+  val_cap: 2000
+  test_cap: 5000
+  epochs: 3
+  lr: 0.0001
+  promote_tolerance: 0.005   # challenger may lose at most this much macro-F1 on the original test split

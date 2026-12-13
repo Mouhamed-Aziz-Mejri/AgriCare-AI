@@ -1,10 +1,11 @@
 import { conditionName, plantName } from "../i18n.js";
 import { Alert, Check, Close, Info } from "../icons.jsx";
 import CompareSlider from "./CompareSlider.jsx";
+import Feedback from "./Feedback.jsx";
 import Gauge from "./Gauge.jsx";
 import Viewfinder from "./Viewfinder.jsx";
 
-export default function Result({ t, lang, data, photoUrl, onRetake, onNew }) {
+export default function Result({ t, lang, data, photoUrl, blob, onRetake, onNew }) {
   const { status, message, prediction: p, info, images, disclaimer } = data;
 
   // Rejected photo, or a result that cannot be trusted: no diagnosis is shown.
@@ -90,6 +91,8 @@ export default function Result({ t, lang, data, photoUrl, onRetake, onNew }) {
             </ul>
           </div>
         )}
+
+        {data.prediction_id && <Feedback key={data.prediction_id} t={t} lang={lang} predictionId={data.prediction_id} blob={blob} />}
 
         <p className="disclaimer"><Info width={18} height={18} />{disclaimer}</p>
         <div className="actionbar"><button className="btn btn-primary" type="button" onClick={onNew}>{t.scanAnother}</button></div>

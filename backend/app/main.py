@@ -11,7 +11,10 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from collections import OrderedDict
+from typing import Optional
+
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
 
@@ -20,8 +23,10 @@ from agricare.inference.knowledge import get_info, get_message, norm_lang
 from agricare.inference.labels import parse_class
 from agricare.inference.predictor import Predictor
 from agricare.inference.validation import check_image_quality
+from agricare.mlops import store
 
 STATE = {}
+RECENT = OrderedDict()          # prediction_id -> {class, confidence, status}  (last 1000)
 
 
 @asynccontextmanager
@@ -32,11 +37,12 @@ async def lifespan(app: FastAPI):
     STATE["cfg"] = cfg
     STATE["predictor"] = Predictor(ckpt)
     STATE["model_path"] = ckpt
+    STATE["classes"] = set(STATE["predictor"].class_names)
     yield
     STATE.clear()
 
 
-app = FastAPI(title="AgriCare AI", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="AgriCare AI", version="0.4.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.getenv("AGRICARE_CORS", "http://localhost:5173,http://localhost:3000").split(","),
@@ -45,12 +51,14 @@ app.add_middleware(
 
 
 def _log(entry: dict):
-    if not STATE["cfg"].get("log_predictions"):
-        return
-    path = Path("logs/predictions.jsonl")
-    path.parent.mkdir(exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    if STATE["cfg"].get("log_predictions"):
+        store.append_jsonl(store.LOG, entry)
+
+
+def _remember(pid: str, **info):
+    RECENT[pid] = info
+    while len(RECENT) > 1000:
+        RECENT.popitem(last=False)
 
 
 @app.get("/health")
@@ -66,7 +74,8 @@ def classes():
 
 
 @app.post("/predict")
-def predict(file: UploadFile = File(...), lang: str = Query("fr"), explain: bool = Query(True)):
+def predict(file: UploadFile = File(...), lang: str = Query("fr"), explain: bool = Query(True),
+            repeat_of: Optional[str] = Query(None)):
     cfg, predictor, lang = STATE["cfg"], STATE["predictor"], norm_lang(lang)
     t0 = time.time()
 
@@ -79,12 +88,15 @@ def predict(file: UploadFile = File(...), lang: str = Query("fr"), explain: bool
         raise HTTPException(400, "File is not a valid image")
 
     disclaimer = get_message("disclaimer", lang)
-    base = {"lang": lang, "disclaimer": disclaimer, "model": predictor.model_name}
+    # repeat_of = the same photo re-requested (e.g. language switch): same id, nothing is logged or saved again
+    pid = repeat_of or store.new_id()
+    log = (lambda entry: None) if repeat_of else _log
+    base = {"prediction_id": pid, "lang": lang, "disclaimer": disclaimer, "model": predictor.model_name}
 
     # 1) image quality gate -------------------------------------------------
     quality = check_image_quality(img, cfg)
     if not quality["ok"]:
-        _log({"ts": datetime.now(timezone.utc).isoformat(), "status": "invalid_image",
+        log({"id": pid, "ts": store.now(), "status": "invalid_image", "model": predictor.model_name,
               "reasons": quality["reasons"], "quality": quality["metrics"]})
         return {**base, "status": "invalid_image", "quality": quality,
                 "message": " ".join(get_message("invalid", lang, r) for r in quality["reasons"]),
@@ -108,9 +120,56 @@ def predict(file: UploadFile = File(...), lang: str = Query("fr"), explain: bool
     else:
         prediction = {"class_name": None, "confidence": conf, "top_k": r["top_k"]}
 
-    _log({"ts": datetime.now(timezone.utc).isoformat(), "status": status, "class": r["class_name"],
+    image_path = None
+    if status in ("low_confidence", "unknown") and cfg.get("save_uncertain_images") and not repeat_of:
+        image_path = store.save_image(img, store.REVIEW_DIR / f"{pid}.jpg")     # for expert review
+    if not repeat_of:
+        _remember(pid, predicted_class=r["class_name"], confidence=conf, status=status)
+    log({"id": pid, "ts": store.now(), "status": status, "model": predictor.model_name, "class": r["class_name"],
           "confidence": round(conf, 4), "entropy": round(r["entropy"], 4),
-          "quality": quality["metrics"], "latency_ms": int((time.time() - t0) * 1000)})
+          "top_k": [[t["class_name"], round(t["confidence"], 4)] for t in r["top_k"]],
+          "quality": quality["metrics"], "latency_ms": int((time.time() - t0) * 1000), "image": image_path})
     return {**base, "status": status, "message": message, "quality": quality,
             "prediction": prediction, "info": info, "images": images,
             "latency_ms": int((time.time() - t0) * 1000)}
+
+
+def _find_prediction(pid: str):
+    if pid in RECENT:
+        return RECENT[pid]
+    for p in reversed(store.load_predictions()):          # server restarted: fall back to the log
+        if p.get("id") == pid:
+            return {"predicted_class": p.get("class"), "confidence": p.get("confidence"), "status": p.get("status")}
+    return None
+
+
+@app.post("/feedback")
+def feedback(prediction_id: str = Form(...), verdict: str = Form(...), correct_class: Optional[str] = Form(None),
+             file: Optional[UploadFile] = File(None)):
+    """Farmer feedback on a result. verdict = correct | incorrect. For 'incorrect', correct_class is the right class
+    (or '__unknown__' if the farmer is not sure). The photo is stored only if it is sent along (consent shown in the UI)."""
+    if verdict not in ("correct", "incorrect"):
+        raise HTTPException(400, "verdict must be 'correct' or 'incorrect'")
+    pred = _find_prediction(prediction_id)
+    if pred is None:
+        raise HTTPException(404, "Unknown prediction_id")
+    if verdict == "incorrect" and correct_class not in STATE["classes"] | {store.UNKNOWN}:
+        raise HTTPException(400, "correct_class must be a known class or '__unknown__'")
+
+    image_path = None
+    if file is not None:
+        try:
+            img = ImageOps.exif_transpose(Image.open(io.BytesIO(file.file.read(STATE["cfg"]["max_upload_mb"] * 1024 * 1024)))).convert("RGB")
+            image_path = store.save_image(img, store.FB_IMAGES / f"{prediction_id}.jpg")
+        except (UnidentifiedImageError, OSError):
+            raise HTTPException(400, "File is not a valid image")
+    store.add_feedback({"id": prediction_id, "source": "farmer", "verdict": verdict,
+                        "predicted_class": pred["predicted_class"], "confidence": pred["confidence"],
+                        "correct_class": correct_class if verdict == "incorrect" else None, "image": image_path})
+    return {"ok": True, "image_saved": image_path is not None}
+
+
+@app.get("/monitoring/summary")
+def monitoring_summary():
+    from agricare.mlops.dashboard import summary
+    return summary()

@@ -44,3 +44,11 @@ def tiny_checkpoint(tmp_path_factory):
                 "class_names": ["Tomato___Early_blight", "Tomato___healthy", "Potato___Late_blight"],
                 "img_size": 224, "val_macro_f1": 0.0, "epoch": 0}, path)
     return str(path)
+
+
+@pytest.fixture(autouse=True)
+def isolated_cwd(tmp_path, monkeypatch):
+    """Every test runs in its own temp folder, so logs/, data/feedback/ ... never pollute the project."""
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("AGRICARE_PARAMS", str(root / "params.yaml"))

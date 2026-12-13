@@ -20,6 +20,10 @@ def validate_params(p: dict) -> None:
     assert cnn["epochs"] > 0 and cnn["lr"] > 0, "invalid CNN params"
     assert rn["epochs_frozen"] >= 0 and rn["epochs_finetune"] >= 0, "invalid ResNet epochs"
     assert rn["epochs_frozen"] + rn["epochs_finetune"] > 0, "ResNet needs at least one epoch"
+    if "retrain" in p:
+        r = p["retrain"]
+        assert r["min_feedback"] > 0 and 0 < r["holdout_frac"] < 0.5, "invalid retrain params"
+        assert r["epochs"] > 0 and r["lr"] > 0, "invalid retrain epochs / lr"
     assert rn["lr_head"] > 0 and rn["lr_finetune"] > 0, "invalid ResNet learning rates"
 
 

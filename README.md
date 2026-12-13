@@ -14,7 +14,7 @@ src/agricare/
   train.py             training, 2-phase fine-tuning, early stopping, MLflow   (Day 4-5)
   evaluate.py          accuracy / precision / recall / F1 / confusion matrix   (Day 6)
   compare.py           model comparison + selection                            (Day 7)
-backend/app/main.py    FastAPI: /health /classes /predict                      (Day 9-10, 13)
+backend/app/main.py    FastAPI: /health /classes /predict /feedback /monitoring/summary                      (Day 9-10, 13)
 src/agricare/explain/gradcam.py        Grad-CAM + heatmap overlay              (Day 8)
 src/agricare/inference/                predictor, image validation, knowledge   (Day 9-13)
 src/agricare/register_model.py         MLflow logging + Model Registry          (Day 11)
@@ -109,3 +109,7 @@ Models are `.pt` files (PyTorch format) - no `.pkl` needed.
 Viewfinder-style interface: camera-frame capture area (drag & drop / paste on desktop), Photo > Analysis > Result stepper,
 two-column result on desktop (sticky photo + Grad-CAM slider with influence legend), thumb-zone action bar on phones,
 confidence ring, recent scans kept on the device only (localStorage), full RTL support for Arabic.
+
+## MLOps loop (v4)
+Feedback API + UI, expert review app, drift report, dashboard, champion/challenger retraining, Airflow DAG and MLflow import of
+Colab runs. See **docs/MLOPS.md** (diagram, commands, rules, limitations). New dependencies: `pip install -r requirements-mlops.txt`.

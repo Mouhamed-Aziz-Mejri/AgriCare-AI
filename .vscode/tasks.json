@@ -1,10 +1,82 @@
 {
   "version": "2.0.0",
   "tasks": [
-    { "label": "API", "type": "shell", "command": "uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000",
-      "isBackground": true, "problemMatcher": [], "presentation": { "group": "agricare", "panel": "dedicated" } },
-    { "label": "Frontend", "type": "shell", "command": "npm run dev", "options": { "cwd": "${workspaceFolder}/frontend" },
-      "isBackground": true, "problemMatcher": [], "presentation": { "group": "agricare", "panel": "dedicated" } },
-    { "label": "Run app (API + Frontend)", "dependsOn": ["API", "Frontend"], "problemMatcher": [] }
+    {
+      "label": "API",
+      "type": "shell",
+      "command": "uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "agricare",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "agricare",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Run app (API + Frontend)",
+      "dependsOn": [
+        "API",
+        "Frontend"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "MLflow UI",
+      "type": "shell",
+      "command": "mlflow ui --backend-store-uri sqlite:///mlflow.db",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "agricare-mlops",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Review app (expert)",
+      "type": "shell",
+      "command": "streamlit run review_app.py",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "agricare-mlops",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Drift report",
+      "type": "shell",
+      "command": "python -m agricare.mlops.drift",
+      "isBackground": false,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "agricare-mlops",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Dashboard",
+      "type": "shell",
+      "command": "python -m agricare.mlops.dashboard",
+      "isBackground": false,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "agricare-mlops",
+        "panel": "dedicated"
+      }
+    }
   ]
 }

@@ -1,10 +1,44 @@
+# ---------- Python ----------
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
+venv/
+.pytest_cache/
+
+# ---------- Secrets & local config ----------
+.env
+frontend/.env
+
+# ---------- Node / frontend build ----------
+node_modules/
+frontend/dist/
+
+# ---------- Notebooks ----------
+.ipynb_checkpoints/
+
+# ---------- MLflow (local tracking database and artifacts) ----------
 mlruns/
 mlflow.db
+
+# ---------- Runtime data: prediction logs and farmer photos must never be pushed ----------
 logs/*.jsonl
-node_modules/
-.ipynb_checkpoints/
-data/
-# data/raw, data/processed, data/splits and checkpoints/ are tracked by DVC (it writes its own .gitignore)
+data/feedback/
+data/review_queue/
+data/retrain/
+
+# ---------- Generated reports (re-create with the commands in the README) ----------
+reports/*.html
+reports/*.png
+reports/*_classification_report.json
+
+# >>> LARGE FILES: kept out of GitHub (dataset ~GBs, weights ~45 MB) >>>
+# If you version the dataset with DVC (scripts/setup_dvc.sh), DELETE the lines up to the <<< marker first,
+# because DVC refuses to track paths that Git ignores (DVC writes its own .gitignore).
+data/raw/
+data/processed/
+data/splits/
+data/monitoring/
+checkpoints/*
+!checkpoints/.gitkeep
+# <<< END LARGE FILES <<<

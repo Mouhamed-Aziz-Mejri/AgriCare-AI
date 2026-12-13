@@ -1,0 +1,8 @@
+# Monitoring, dashboard and expert review (on top of requirements.txt)
+plotly
+scipy
+streamlit
+# Optional Evidently drift report (the built-in PSI/KS report works without it).
+# At the time of writing Evidently needs pandas < 3:  pip install evidently "pandas<3"
+evidently
+# Orchestration (separate environment, see airflow/dags/agricare_mlops_dag.py):  pip install apache-airflow

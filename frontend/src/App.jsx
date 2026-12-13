@@ -59,10 +59,10 @@ export default function App() {
     return () => window.removeEventListener("paste", onPaste);
   }, [stage, onFile]);
 
-  const analyse = useCallback(async (b, l, { remember } = { remember: true }) => {
+  const analyse = useCallback(async (b, l, { remember, repeatOf } = { remember: true }) => {
     setStage("loading"); setError(null);
     try {
-      const r = await predict(b, l);
+      const r = await predict(b, l, repeatOf);
       setResult(r); setStage("result");
       window.scrollTo({ top: 0 });
       if (remember && (r.status === "ok" || r.status === "low_confidence")) {
@@ -79,7 +79,7 @@ export default function App() {
 
   // Changing language on a result re-requests it so the advice text is translated too (not saved again).
   useEffect(() => {
-    if (stage === "result" && result && result.lang !== lang) analyse(blob, lang, { remember: false });
+    if (stage === "result" && result && result.lang !== lang) analyse(blob, lang, { remember: false, repeatOf: result.prediction_id });
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -96,7 +96,7 @@ export default function App() {
         )}
         {stage === "loading" && <Loading t={t} url={photoUrl} />}
         {stage === "result" && result && (
-          <Result t={t} lang={lang} data={result} photoUrl={photoUrl} onRetake={reset} onNew={reset} />
+          <Result t={t} lang={lang} data={result} photoUrl={photoUrl} blob={blob} onRetake={reset} onNew={reset} />
         )}
       </main>
     </div>

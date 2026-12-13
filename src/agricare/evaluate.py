@@ -8,12 +8,13 @@ import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from sklearn.metrics import (accuracy_score, classification_report, confusion_matrix,
-                             precision_recall_fscore_support)
+from sklearn.metrics import (accuracy_score, classification_report,
+                             confusion_matrix, precision_recall_fscore_support)
 from tqdm import tqdm
 
 from agricare.config import ensure_dir, load_params
@@ -56,8 +57,8 @@ def main():
 
     p_m, r_m, f_m, _ = precision_recall_fscore_support(labels, preds, average="macro", zero_division=0)
     _, _, f_w, _ = precision_recall_fscore_support(labels, preds, average="weighted", zero_division=0)
-    with open(ckpt_dir / "history.json") as f:
-        hist = json.load(f)
+    hist_path = ckpt_dir / "history.json"
+    hist = json.load(open(hist_path)) if hist_path.exists() else {}
 
     metrics = {
         "model": args.model,
@@ -65,7 +66,7 @@ def main():
         "macro_precision": float(p_m), "macro_recall": float(r_m),
         "macro_f1": float(f_m), "weighted_f1": float(f_w),
         "num_params": count_params(model)[0],
-        "train_time_sec": hist["train_time_sec"],
+        "train_time_sec": hist.get("train_time_sec"),
         "num_test_images": int(len(labels)),
     }
     reports = ensure_dir(params["train"]["reports_dir"])

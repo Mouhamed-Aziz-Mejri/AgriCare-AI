@@ -1,0 +1,11 @@
+{
+  "model": "resnet18",
+  "test_accuracy": 0.9942281714355888,
+  "macro_precision": 0.9910680497684605,
+  "macro_recall": 0.992958751733183,
+  "macro_f1": 0.9919416995609369,
+  "weighted_f1": 0.994244085218894,
+  "num_params": 11196006,
+  "train_time_sec": null,
+  "num_test_images": 8143
+}

@@ -14,3 +14,5 @@ uvicorn[standard]
 python-multipart
 httpx
 pytest
+prometheus-client
+psutil

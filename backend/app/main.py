@@ -24,6 +24,7 @@ from agricare.inference.labels import parse_class
 from agricare.inference.predictor import Predictor
 from agricare.inference.validation import check_image_quality
 from agricare.mlops import store
+from backend.app.metrics import record_prediction, set_model_info, setup_metrics
 
 STATE = {}
 RECENT = OrderedDict()          # prediction_id -> {class, confidence, status}  (last 1000)
@@ -38,6 +39,7 @@ async def lifespan(app: FastAPI):
     STATE["predictor"] = Predictor(ckpt)
     STATE["model_path"] = ckpt
     STATE["classes"] = set(STATE["predictor"].class_names)
+    set_model_info(STATE["predictor"].model_name, len(STATE["predictor"].class_names))
     yield
     STATE.clear()
 
@@ -48,6 +50,9 @@ app.add_middleware(
     allow_origins=os.getenv("AGRICARE_CORS", "http://localhost:5173,http://localhost:3000").split(","),
     allow_methods=["*"], allow_headers=["*"],
 )
+
+
+setup_metrics(app)
 
 
 def _log(entry: dict):
@@ -96,6 +101,8 @@ def predict(file: UploadFile = File(...), lang: str = Query("fr"), explain: bool
     # 1) image quality gate -------------------------------------------------
     quality = check_image_quality(img, cfg)
     if not quality["ok"]:
+        if not repeat_of:
+            record_prediction("invalid_image")
         log({"id": pid, "ts": store.now(), "status": "invalid_image", "model": predictor.model_name,
               "reasons": quality["reasons"], "quality": quality["metrics"]})
         return {**base, "status": "invalid_image", "quality": quality,
@@ -103,7 +110,9 @@ def predict(file: UploadFile = File(...), lang: str = Query("fr"), explain: bool
                 "prediction": None, "info": None}
 
     # 2) model prediction + Grad-CAM ---------------------------------------
+    t_inf = time.perf_counter()
     r = predictor.predict(img, explain=explain)
+    inference_s = time.perf_counter() - t_inf
     conf = r["confidence"]
     if conf >= cfg["confidence_ok"]:
         status, message = "ok", None
@@ -124,6 +133,7 @@ def predict(file: UploadFile = File(...), lang: str = Query("fr"), explain: bool
     if status in ("low_confidence", "unknown") and cfg.get("save_uncertain_images") and not repeat_of:
         image_path = store.save_image(img, store.REVIEW_DIR / f"{pid}.jpg")     # for expert review
     if not repeat_of:
+        record_prediction(status, conf, inference_s)
         _remember(pid, predicted_class=r["class_name"], confidence=conf, status=status)
     log({"id": pid, "ts": store.now(), "status": status, "model": predictor.model_name, "class": r["class_name"],
           "confidence": round(conf, 4), "entropy": round(r["entropy"], 4),

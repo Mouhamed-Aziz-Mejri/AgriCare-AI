@@ -7,3 +7,5 @@ matplotlib
 fastapi
 uvicorn[standard]
 python-multipart
+prometheus-client
+psutil

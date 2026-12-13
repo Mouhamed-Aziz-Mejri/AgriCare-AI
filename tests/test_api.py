@@ -39,3 +39,12 @@ def test_predict_blurry_is_rejected(client, leaf_image, png_bytes):
 def test_predict_not_an_image(client):
     r = client.post("/predict", files={"file": ("x.txt", b"hello", "text/plain")})
     assert r.status_code == 400
+
+
+def test_metrics_endpoint(client, leaf_image, png_bytes):
+    client.post("/predict", files={"file": ("leaf.png", png_bytes(leaf_image), "image/png")})
+    text = client.get("/metrics").text
+    assert 'agricare_http_requests_total{method="POST",path="/predict"' in text
+    assert "agricare_predictions_total" in text
+    assert "agricare_model_info" in text
+    assert "agricare_process_memory_bytes" in text

@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: agricare
+    folder: AgriCare
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

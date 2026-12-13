@@ -19,10 +19,10 @@ src/agricare/explain/gradcam.py        Grad-CAM + heatmap overlay              (
 src/agricare/inference/                predictor, image validation, knowledge   (Day 9-13)
 src/agricare/register_model.py         MLflow logging + Model Registry          (Day 11)
 knowledge/diseases.json                curated fr/ar/en farmer text (to verify)
-scripts/setup_dvc.sh                   DVC init + dataset tracking              (Day 12)
+scripts/setup_dvc.sh                   DVC init + dataset tracking             
 scripts/calibrate_thresholds.py        image-quality threshold helper
-tests/                                 pytest suite                             (Day 14)
-frontend/              React + Vite farmer app (fr/ar/en, RTL, camera, Grad-CAM slider)   (Week 3)
+tests/                                 pytest suite                            
+frontend/              React + Vite farmer app (fr/ar/en, RTL, camera, Grad-CAM slider)  
 Dockerfile, docker-compose.yml        optional packaging (API + web)
 docs/DEFENSE.md                       test checklist, demo script, limitations
 notebooks/week1_colab.ipynb

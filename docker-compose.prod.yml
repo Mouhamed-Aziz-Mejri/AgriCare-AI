@@ -1,0 +1,19 @@
+# Deploy the images that the CD workflow published to GitHub Container Registry (no local build):
+#   docker compose -f docker-compose.prod.yml pull
+#   docker compose -f docker-compose.prod.yml up -d
+# The trained model is NOT in the image: it is mounted from ./checkpoints (see README).
+services:
+  api:
+    image: ghcr.io/mouhamed-aziz-mejri/agricare-ai-api:latest
+    ports: ["8000:8000"]
+    environment:
+      AGRICARE_CORS: "http://localhost:8080"
+    volumes:
+      - ./checkpoints:/app/checkpoints:ro
+      - ./logs:/app/logs
+    restart: unless-stopped
+  web:
+    image: ghcr.io/mouhamed-aziz-mejri/agricare-ai-web:latest
+    ports: ["8080:80"]
+    depends_on: [api]
+    restart: unless-stopped

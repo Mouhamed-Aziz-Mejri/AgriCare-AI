@@ -97,7 +97,7 @@ Test-set results of the first training run on the PlantVillage benchmark (random
 |---|---:|---:|---:|---:|---:|---:|
 | Custom CNN (from scratch) | 99.26 % | 99.16 % | 98.89 % | 99.01 % | 1.18 M | 57.6 min |
 | **ResNet18 (transfer learning)** | **99.42 %** | 98.96 % | 99.19 % | **99.06 %** | 11.2 M | 33.7 min |
-| MobileNetV3-Small (transfer learning) | _fill in after running the notebook_ | | | | 1.5 M | |
+
 
 > **Read these numbers with care.** PlantVillage contains clean laboratory photos, and several photos of the same leaf can end up in both the training and the test set. Scores around 99 % on this benchmark do **not** predict accuracy on real field photos. The notebook therefore also measures near-duplicate leakage, re-trains on a leakage-free *group split*, and lets you test your own phone photos. Add the group-split and field-photo results here once you have them.
 

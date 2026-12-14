@@ -382,20 +382,6 @@ Requires `checkpoints/resnet18/best.pt` on the host (it is mounted into the API 
 
 ---
 
-## ⚠️ Limitations and responsible use
-
-- **Lab images:** PlantVillage photos are clean and uniform. Field performance will be lower, and the drift report is expected to raise alerts on real photos.
-- **Possible leakage:** near-duplicate photos of the same leaf can inflate benchmark scores. Report the group-split score as well.
-- **Scope:** only the 14 species / 38 classes of the dataset are supported; other plants should end as `unknown`.
-- **Confidence is not correctness:** softmax scores are not calibrated; thresholds were set by hand and should be recalibrated with real photos (`scripts/calibrate_thresholds.py`).
-- **Advice text:** the knowledge base is generic until reviewed by an agronomist using verified Tunisian sources. No chemical treatments are generated.
-- **Privacy:** photos are stored only when a result was uncertain or the user sends feedback (a consent notice is shown). Never publish `data/feedback/` or `data/review_queue/`.
-- **Feedback quality:** farmer feedback can be wrong; only expert labels are fully trusted.
-- **Monitoring scope:** data drift is automated; concept drift is only approximated through accuracy on expert-labelled feedback.
-- **MLflow history:** both models were trained on Colab before MLflow logging was connected, so the runs hold evaluation results and artifacts but not per-epoch curves.
-- **Validation status:** the MLOps loop, API and UI were validated on a small synthetic dataset, the automated tests and the PlantVillage test split. Real-traffic behaviour has not been measured yet.
-
----
 
 ## 🗺️ Roadmap
 

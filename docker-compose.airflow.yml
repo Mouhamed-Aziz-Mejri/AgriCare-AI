@@ -1,0 +1,28 @@
+# Airflow UI for the weekly MLOps DAG (SQLite + SequentialExecutor: a demo setup, not production).
+#   docker compose -f docker-compose.airflow.yml up --build      ->  http://localhost:8081   (admin / admin)
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    ports: ["8081:8080"]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/agricare-ai/airflow/dags
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AGRICARE_HOME: /opt/agricare-ai
+      AGRICARE_MODEL: resnet18
+      AGRICARE_RETRY_DELAY_MIN: "1"        # short retry delay so the demo is quick (default 5)
+    volumes:
+      - .:/opt/agricare-ai
+      - airflow-home:/opt/airflow
+    command:
+      - bash
+      - -c
+      - |
+        airflow db migrate &&
+        (airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com || true)
+        airflow scheduler &
+        exec airflow webserver
+volumes:
+  airflow-home:
